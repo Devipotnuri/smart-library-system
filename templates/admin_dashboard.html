@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard – Smart Library</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+  <div class="brand">📚 LMS Dashboard</div>
+  <div class="nav-links">
+    <a href="{{ url_for('admin_dashboard') }}" class="active">Home</a>
+    <a href="{{ url_for('manage_books') }}">Manage Books</a>
+    <a href="{{ url_for('manage_users') }}">Users</a>
+    <a href="{{ url_for('issue_book') }}">Issue Books</a>
+    <a href="{{ url_for('return_book') }}">Return Books</a>
+    <a href="{{ url_for('reports') }}">Reports</a>
+    <a href="{{ url_for('gate') }}">Gate Entry</a>
+    <a href="{{ url_for('logout') }}" style="color:#e74c3c;">Logout</a>
+  </div>
+  <div class="nav-user">Welcome, {{ session.name }} 👤</div>
+</nav>
+
+<div class="container">
+  <div class="page-title">Library Management System – Dashboard</div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+      <div class="alert alert-{{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <div class="stats-grid">
+    <div class="stat-card bg-dark">
+      <div class="label">📚 Total Books</div>
+      <div class="value">{{ total_books }}</div>
+      <div class="sub">{{ available_books }} available</div>
+    </div>
+    <div class="stat-card bg-orange">
+      <div class="label">📖 Issued Books</div>
+      <div class="value">{{ issued_books }}</div>
+      <div class="sub">Currently issued</div>
+    </div>
+    <div class="stat-card bg-green">
+      <div class="label">👥 Members</div>
+      <div class="value">{{ total_members }}</div>
+      <div class="sub">Students &amp; faculty</div>
+    </div>
+    <div class="stat-card bg-purple">
+      <div class="label">🔖 Reservations</div>
+      <div class="value">{{ reservations }}</div>
+      <div class="sub">Pending requests</div>
+    </div>
+    <div class="stat-card bg-red">
+      <div class="label">⚠️ Overdue</div>
+      <div class="value">{{ overdue }}</div>
+      <div class="sub">Pending returns</div>
+    </div>
+    <div class="stat-card bg-teal">
+      <div class="label">💰 Fine Collected</div>
+      <div class="value">₹{{ total_fine }}</div>
+      <div class="sub">Total collected</div>
+    </div>
+  </div>
+
+  <!-- Quick actions -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;">
+    <a href="{{ url_for('manage_books') }}" class="btn btn-primary" style="text-align:center;padding:14px;">📚 Manage Books</a>
+    <a href="{{ url_for('issue_book') }}"   class="btn btn-success" style="text-align:center;padding:14px;">➕ Issue Book</a>
+    <a href="{{ url_for('return_book') }}"  class="btn btn-warning" style="text-align:center;padding:14px;">↩️ Return Book</a>
+    <a href="{{ url_for('manage_users') }}" class="btn btn-primary" style="text-align:center;padding:14px;background:#8e44ad;">👤 Manage Users</a>
+    <a href="{{ url_for('reports') }}"      class="btn btn-primary" style="text-align:center;padding:14px;background:#16a085;">📊 Reports</a>
+    <a href="{{ url_for('gate') }}"         class="btn btn-primary" style="text-align:center;padding:14px;background:#2c3e50;">🚪 Gate Entry</a>
+  </div>
+</div>
+</body>
+</html>

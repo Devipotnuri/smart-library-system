@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ 'Issue' if mode=='issue' else 'Return' }} Book – Smart Library</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+  <div class="brand">📚 LMS Dashboard</div>
+  <div class="nav-links">
+    <a href="{{ url_for('admin_dashboard') }}">Home</a>
+    <a href="{{ url_for('manage_books') }}">Manage Books</a>
+    <a href="{{ url_for('manage_users') }}">Users</a>
+    <a href="{{ url_for('issue_book') }}" {% if mode=='issue' %}class="active"{% endif %}>Issue Books</a>
+    <a href="{{ url_for('return_book') }}" {% if mode=='return' %}class="active"{% endif %}>Return Books</a>
+    <a href="{{ url_for('reports') }}">Reports</a>
+    <a href="{{ url_for('gate') }}">Gate Entry</a>
+    <a href="{{ url_for('logout') }}" style="color:#e74c3c;">Logout</a>
+  </div>
+  <div class="nav-user">{{ session.name }} 👤</div>
+</nav>
+
+<div class="container">
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+      <div class="alert alert-{{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  {% if mode == 'issue' %}
+  <!-- ── ISSUE BOOK ── -->
+  <div class="page-title">➕ Issue Book</div>
+
+  <div class="form-card">
+    <!-- Step 1: Search book -->
+    <h3 style="margin-bottom:14px;">Step 1 — Find the book (enter accession number)</h3>
+    <form method="POST" style="display:flex;gap:10px;align-items:flex-end;">
+      <div class="form-group" style="flex:1;margin:0;">
+        <label>Accession Number</label>
+        <input type="text" name="accession" value="{{ book.accession if book else '' }}"
+               placeholder="e.g. ACC001" required>
+      </div>
+      <button type="submit" name="search_book" class="btn btn-primary" style="height:42px;">Search</button>
+    </form>
+
+    {% if book %}
+    <div class="detail-box" style="margin-top:18px;">
+      <p><strong>Title:</strong> {{ book.title }}</p>
+      <p><strong>Author:</strong> {{ book.author }}</p>
+      <p><strong>Publisher:</strong> {{ book.publisher }}</p>
+      <p><strong>Status:</strong>
+        {% if book.status=='available' %}
+          <span class="badge badge-green">Available</span>
+        {% else %}
+          <span class="badge badge-orange">Already Issued</span>
+        {% endif %}
+      </p>
+    </div>
+
+    {% if book.status == 'available' %}
+    <!-- Step 2: Enter username -->
+    <h3 style="margin:18px 0 14px;">Step 2 — Enter student/faculty username</h3>
+    <form method="POST" style="display:flex;gap:10px;align-items:flex-end;">
+      <input type="hidden" name="accession" value="{{ book.accession }}">
+      <div class="form-group" style="flex:1;margin:0;">
+        <label>Username (Roll Number)</label>
+        <input type="text" name="username" value="{{ user.username if user else '' }}"
+               placeholder="e.g. 216K1A05A4" required>
+      </div>
+      <button type="submit" name="search_user" class="btn btn-primary" style="height:42px;">Fetch User</button>
+    </form>
+    {% endif %}
+    {% endif %}
+
+    {% if book and user %}
+    <div class="detail-box" style="margin-top:14px;">
+      <p><strong>User:</strong> {{ user.name }} ({{ user.username }})</p>
+      <p><strong>Branch:</strong> {{ user.branch }}</p>
+    </div>
+    <form method="POST" style="margin-top:16px;">
+      <input type="hidden" name="book_id" value="{{ book.id }}">
+      <input type="hidden" name="user_id" value="{{ user.id }}">
+      <button type="submit" name="issue" class="btn btn-success" style="padding:12px 32px;font-size:15px;">
+        ✅ Confirm Issue (14 days)
+      </button>
+    </form>
+    {% endif %}
+  </div>
+
+  {% else %}
+  <!-- ── RETURN BOOK ── -->
+  <div class="page-title">↩️ Return / Renew Book</div>
+
+  <div class="form-card">
+    <h3 style="margin-bottom:14px;">Enter accession number to fetch details</h3>
+    <form method="POST" style="display:flex;gap:10px;align-items:flex-end;">
+      <div class="form-group" style="flex:1;margin:0;">
+        <label>Accession Number</label>
+        <input type="text" name="accession" placeholder="e.g. ACC001" required>
+      </div>
+      <button type="submit" name="fetch" class="btn btn-primary" style="height:42px;">Fetch Details</button>
+    </form>
+
+    {% if record %}
+    <div class="detail-box" style="margin-top:20px;">
+      <p style="margin-bottom:12px;font-size:15px;font-weight:600;">📖 Book Details</p>
+      <p><strong>Title:</strong> {{ record.title }}</p>
+      <p><strong>Author:</strong> {{ record.author }}</p>
+      <p><strong>Issue Date:</strong> {{ record.issue_date }}</p>
+      <p><strong>Due Date:</strong> {{ record.due_date }}</p>
+    </div>
+    <div class="detail-box" style="border-left-color:#27ae60;">
+      <p style="margin-bottom:12px;font-size:15px;font-weight:600;">👤 Assigned User</p>
+      <p><strong>Username:</strong> {{ record.username }}</p>
+      <p><strong>Name:</strong> {{ record.name }}</p>
+      <p><strong>Branch:</strong> {{ record.branch }}</p>
+    </div>
+    <form method="POST" style="margin-top:16px;display:flex;gap:12px;">
+      <input type="hidden" name="ib_id"   value="{{ record.id }}">
+      <input type="hidden" name="book_id" value="{{ record.book_id }}">
+      <input type="hidden" name="due_date" value="{{ record.due_date }}">
+      <button type="submit" name="return_book" class="btn btn-warning" style="padding:12px 28px;">
+        ↩️ Return Book
+      </button>
+    </form>
+    {% endif %}
+  </div>
+  {% endif %}
+
+</div>
+</body>
+</html>

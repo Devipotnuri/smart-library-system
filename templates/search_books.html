@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Search Books – Smart Library</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+  <div class="brand">📚 Library Management</div>
+  <div class="nav-links">
+    <a href="{{ url_for('user_dashboard') }}">Home</a>
+    <a href="{{ url_for('search_books') }}" class="active">Search Books</a>
+    <a href="{{ url_for('logout') }}" style="color:#e74c3c;">Logout</a>
+  </div>
+  <div class="nav-user">{{ session.name }} 👤</div>
+</nav>
+
+<div class="container">
+  <div class="page-title">🔍 Search Books</div>
+
+  <form method="GET" class="search-bar">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search by title, author, or accession number..." autofocus>
+    <button type="submit" class="btn btn-primary">Search</button>
+    <a href="{{ url_for('search_books') }}" class="btn btn-primary" style="background:#555;">Show All</a>
+  </form>
+
+  <div class="card">
+    <div class="card-header">
+      📚 Books
+      {% if query %} — Results for "{{ query }}" {% endif %}
+      ({{ books|length }} found)
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Accession</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Publisher</th>
+          <th>Year</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in books %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td><strong>{{ b.accession }}</strong></td>
+          <td>{{ b.title }}</td>
+          <td>{{ b.author }}</td>
+          <td>{{ b.publisher or '—' }}</td>
+          <td>{{ b.year or '—' }}</td>
+          <td>
+            {% if b.status == 'available' %}
+              <span class="badge badge-green">✅ Available</span>
+            {% else %}
+              <span class="badge badge-orange">📖 Issued</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" style="text-align:center;color:#888;padding:30px;">No books found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

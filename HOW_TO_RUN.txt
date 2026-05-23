@@ -1,0 +1,76 @@
+============================================
+  SMART LIBRARY SYSTEM — HOW TO RUN (Windows)
+============================================
+
+STEP 1 — Install Python
+  Download from: https://www.python.org/downloads/
+  ✅ During install, CHECK the box "Add Python to PATH"
+
+STEP 2 — Open Command Prompt (CMD)
+  Press Windows key → type "cmd" → Enter
+
+STEP 3 — Go to the project folder
+  cd path\to\smart_library
+  (Example: cd C:\Users\YourName\Desktop\smart_library)
+
+STEP 4 — Install Flask
+  pip install flask
+
+STEP 5 — Run the project
+  python app.py
+
+STEP 6 — Open your browser and go to:
+  http://127.0.0.1:5000
+
+============================================
+  LOGIN CREDENTIALS
+============================================
+  Admin (Librarian):
+    Username : admin
+    Password : admin123
+
+  Student:
+    Username : 216K1A05A4
+    Password : student123
+
+============================================
+  WHAT YOU CAN DO
+============================================
+  As Admin:
+    ✅ View dashboard (total books, fines, overdue)
+    ✅ Add / Delete books
+    ✅ Register students/faculty
+    ✅ Issue books to students
+    ✅ Return books + calculate fine automatically
+    ✅ View all reports (issued, returned, overdue)
+    ✅ Gate entry/exit tracking
+
+  As Student:
+    ✅ Search all books
+    ✅ View issued books + due dates
+    ✅ View returned books history
+    ✅ Check fine amount
+
+============================================
+  FINE CALCULATION
+============================================
+  Rs. 2 per day after due date (14 days from issue)
+  Calculated automatically on return.
+
+============================================
+  PROJECT FILES
+============================================
+  app.py              → Main Flask application (all logic)
+  library.db          → SQLite database (auto-created on first run)
+  requirements.txt    → Python packages needed
+  static/style.css    → Styling for all pages
+  templates/          → All HTML pages
+    login.html
+    admin_dashboard.html
+    manage_books.html
+    manage_users.html
+    issue_return.html
+    reports.html
+    gate.html
+    user_dashboard.html
+    search_books.html

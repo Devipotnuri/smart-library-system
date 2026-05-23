@@ -1,0 +1,170 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #333; }
+
+/* NAV */
+nav {
+  background: #1a1a2e; color: white; padding: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+nav .brand { padding: 14px 24px; font-size: 18px; font-weight: 700; color: #e2c069; }
+nav .nav-links { display: flex; }
+nav .nav-links a {
+  color: #ccc; text-decoration: none; padding: 16px 18px;
+  font-size: 14px; transition: background 0.2s;
+}
+nav .nav-links a:hover { background: #16213e; color: white; }
+nav .nav-links a.active { background: #0f3460; color: white; }
+nav .nav-user { padding: 14px 24px; font-size: 13px; color: #aaa; }
+
+/* LAYOUT */
+.container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+.page-title { font-size: 22px; font-weight: 600; margin-bottom: 24px; color: #1a1a2e; }
+
+/* DASHBOARD CARDS */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px; margin-bottom: 30px;
+}
+.stat-card {
+  border-radius: 12px; padding: 20px;
+  color: white; position: relative; overflow: hidden;
+}
+.stat-card .label { font-size: 13px; opacity: 0.85; margin-bottom: 8px; }
+.stat-card .value { font-size: 32px; font-weight: 700; }
+.stat-card .sub   { font-size: 12px; opacity: 0.75; margin-top: 4px; }
+.bg-dark  { background: #2c3e50; }
+.bg-orange{ background: #e67e22; }
+.bg-green { background: #27ae60; }
+.bg-purple{ background: #8e44ad; }
+.bg-red   { background: #c0392b; }
+.bg-teal  { background: #16a085; }
+
+/* TABLE */
+.card {
+  background: white; border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow: hidden;
+}
+.card-header {
+  background: #1a1a2e; color: white;
+  padding: 14px 20px; font-size: 15px; font-weight: 600;
+}
+table { width: 100%; border-collapse: collapse; }
+th {
+  background: #f8f9fa; padding: 12px 16px;
+  font-size: 13px; text-align: left; color: #555;
+  border-bottom: 1px solid #eee; font-weight: 600;
+}
+td { padding: 12px 16px; font-size: 14px; border-bottom: 1px solid #f0f0f0; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fafbff; }
+
+/* BADGES */
+.badge {
+  display: inline-block; padding: 3px 10px;
+  border-radius: 20px; font-size: 12px; font-weight: 600;
+}
+.badge-green  { background: #d4edda; color: #155724; }
+.badge-orange { background: #fff3cd; color: #856404; }
+.badge-red    { background: #f8d7da; color: #721c24; }
+.badge-blue   { background: #d1ecf1; color: #0c5460; }
+
+/* FORMS */
+.form-card {
+  background: white; border-radius: 12px;
+  padding: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin-bottom: 24px;
+}
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 13px; color: #555; margin-bottom: 6px; font-weight: 600; }
+.form-group input, .form-group select {
+  width: 100%; padding: 10px 14px; border: 1.5px solid #ddd;
+  border-radius: 8px; font-size: 14px; outline: none; transition: border 0.2s;
+}
+.form-group input:focus, .form-group select:focus { border-color: #0f3460; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* BUTTONS */
+.btn {
+  display: inline-block; padding: 10px 22px; border-radius: 8px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  border: none; text-decoration: none; transition: opacity 0.2s;
+}
+.btn:hover { opacity: 0.85; }
+.btn-primary  { background: #0f3460; color: white; }
+.btn-success  { background: #27ae60; color: white; }
+.btn-danger   { background: #c0392b; color: white; }
+.btn-warning  { background: #e67e22; color: white; }
+.btn-sm { padding: 6px 14px; font-size: 13px; }
+
+/* ALERTS */
+.alert { padding: 12px 18px; border-radius: 8px; margin-bottom: 18px; font-size: 14px; }
+.alert-success { background: #d4edda; color: #155724; border-left: 4px solid #28a745; }
+.alert-danger  { background: #f8d7da; color: #721c24; border-left: 4px solid #dc3545; }
+.alert-warning { background: #fff3cd; color: #856404; border-left: 4px solid #ffc107; }
+
+/* LOGIN PAGE */
+.login-page {
+  min-height: 100vh; display: flex;
+  align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+.login-box {
+  background: white; border-radius: 16px;
+  padding: 40px; width: 360px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+.login-box .logo { text-align: center; margin-bottom: 24px; }
+.login-box .logo h2 { color: #1a1a2e; font-size: 20px; margin-top: 10px; }
+.login-box .logo p  { color: #888; font-size: 13px; }
+
+/* BOOK DETAIL BOX */
+.detail-box {
+  background: #f8f9fa; border-radius: 10px;
+  padding: 18px; margin: 16px 0; border-left: 4px solid #0f3460;
+}
+.detail-box p { font-size: 14px; margin: 6px 0; }
+.detail-box strong { color: #1a1a2e; }
+
+/* SEARCH BAR */
+.search-bar {
+  display: flex; gap: 10px; margin-bottom: 24px;
+}
+.search-bar input {
+  flex: 1; padding: 11px 16px; border: 1.5px solid #ddd;
+  border-radius: 8px; font-size: 14px; outline: none;
+}
+.search-bar input:focus { border-color: #0f3460; }
+
+/* USER DASHBOARD */
+.menu-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px; margin-bottom: 30px;
+}
+.menu-card {
+  background: white; border-radius: 12px; padding: 24px;
+  text-align: center; text-decoration: none; color: #333;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: transform 0.2s, box-shadow 0.2s;
+}
+.menu-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+.menu-card .icon { font-size: 32px; margin-bottom: 10px; }
+.menu-card span  { font-size: 14px; font-weight: 600; }
+
+/* GATE */
+.gate-box {
+  background: linear-gradient(135deg,#0f3460,#16213e);
+  color: white; border-radius: 14px; padding: 40px;
+  text-align: center; max-width: 400px; margin: 0 auto 30px;
+}
+.gate-box h2 { font-size: 22px; margin-bottom: 6px; }
+.gate-box p  { opacity: 0.7; font-size: 14px; margin-bottom: 24px; }
+.gate-box input {
+  width: 100%; padding: 12px; border-radius: 8px;
+  border: none; font-size: 14px; margin-bottom: 12px; outline: none;
+}
+.gate-box button {
+  width: 100%; padding: 12px; border-radius: 8px;
+  background: #e2c069; color: #1a1a2e; font-weight: 700;
+  font-size: 15px; border: none; cursor: pointer;
+}

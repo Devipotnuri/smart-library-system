@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gate Entry/Exit – Smart Library</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+  <div class="brand">📚 LMS Dashboard</div>
+  <div class="nav-links">
+    <a href="{{ url_for('admin_dashboard') }}">Home</a>
+    <a href="{{ url_for('manage_books') }}">Manage Books</a>
+    <a href="{{ url_for('manage_users') }}">Users</a>
+    <a href="{{ url_for('issue_book') }}">Issue Books</a>
+    <a href="{{ url_for('return_book') }}">Return Books</a>
+    <a href="{{ url_for('reports') }}">Reports</a>
+    <a href="{{ url_for('gate') }}" class="active">Gate Entry</a>
+    <a href="{{ url_for('logout') }}" style="color:#e74c3c;">Logout</a>
+  </div>
+  <div class="nav-user">{{ session.name }} 👤</div>
+</nav>
+
+<div class="container">
+  <div class="page-title">🚪 Library Gate Entry / Exit System</div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+      <div class="alert alert-{{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <div class="gate-box">
+    <div style="font-size:48px;margin-bottom:10px;">🏛️</div>
+    <h2>Library Entry &amp; Exit System</h2>
+    <p>Enter username to record entry or exit</p>
+    <form method="POST">
+      <input type="text" name="username" placeholder="Enter username / roll number" required autofocus>
+      <button type="submit">Submit →</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="card-header">Recent Gate Activity (Last 20)</div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Username</th>
+          <th>Name</th>
+          <th>Entry Time</th>
+          <th>Exit Time</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ log.username }}</td>
+          <td>{{ log.name }}</td>
+          <td>{{ log.entry_time }}</td>
+          <td>{{ log.exit_time or '—' }}</td>
+          <td>
+            {% if log.exit_time %}
+              <span class="badge badge-green">Exited</span>
+            {% else %}
+              <span class="badge badge-orange">Inside</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" style="text-align:center;color:#888;padding:30px;">No gate activity yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

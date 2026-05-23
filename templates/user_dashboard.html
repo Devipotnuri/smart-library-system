@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Dashboard – Smart Library</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+  <div class="brand">📚 Library Management</div>
+  <div class="nav-links">
+    <a href="{{ url_for('user_dashboard') }}" class="active">Home</a>
+    <a href="{{ url_for('search_books') }}">Search Books</a>
+    <a href="{{ url_for('logout') }}" style="color:#e74c3c;">Logout</a>
+  </div>
+  <div class="nav-user">{{ session.name }} 👤</div>
+</nav>
+
+<div class="container">
+  <div class="page-title">Welcome, {{ session.name }}!</div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+      <div class="alert alert-{{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <!-- Menu -->
+  <div class="menu-grid" style="margin-bottom:30px;">
+    <a href="{{ url_for('search_books') }}" class="menu-card">
+      <div class="icon">🔍</div>
+      <span>Search Books</span>
+    </a>
+    <div class="menu-card" style="cursor:default;">
+      <div class="icon">📖</div>
+      <span>Issued Books<br><strong style="font-size:22px;">{{ issued|length }}</strong></span>
+    </div>
+    <div class="menu-card" style="cursor:default;">
+      <div class="icon">✅</div>
+      <span>Returned Books<br><strong style="font-size:22px;">{{ returned|length }}</strong></span>
+    </div>
+  </div>
+
+  <!-- Currently issued books -->
+  <div class="card" style="margin-bottom:24px;">
+    <div class="card-header">📖 Currently Issued Books (Not Returned)</div>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Title</th><th>Author</th><th>Issue Date</th><th>Due Date</th><th>Days Left / Status</th></tr>
+      </thead>
+      <tbody>
+        {% for b in issued %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td><strong>{{ b.title }}</strong></td>
+          <td>{{ b.author }}</td>
+          <td>{{ b.issue_date }}</td>
+          <td>{{ b.due_date }}</td>
+          <td>
+            {% if b.due_date < today %}
+              <span class="badge badge-red">⚠️ Overdue</span>
+            {% else %}
+              <span class="badge badge-green">On time</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" style="text-align:center;color:#888;padding:24px;">No books currently issued.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Returned books -->
+  <div class="card">
+    <div class="card-header">✅ Returned Books History</div>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Title</th><th>Author</th><th>Issue Date</th><th>Due Date</th><th>Return Date</th><th>Fine (₹)</th></tr>
+      </thead>
+      <tbody>
+        {% for b in returned %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td><strong>{{ b.title }}</strong></td>
+          <td>{{ b.author }}</td>
+          <td>{{ b.issue_date }}</td>
+          <td>{{ b.due_date }}</td>
+          <td>{{ b.return_date }}</td>
+          <td>
+            {% if b.fine and b.fine > 0 %}
+              <span style="color:#c0392b;font-weight:600;">₹{{ b.fine }}</span>
+            {% else %}
+              <span style="color:#27ae60;">None</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" style="text-align:center;color:#888;padding:24px;">No returned books yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

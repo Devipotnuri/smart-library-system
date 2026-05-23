@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Books – Smart Library</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+  <div class="brand">📚 LMS Dashboard</div>
+  <div class="nav-links">
+    <a href="{{ url_for('admin_dashboard') }}">Home</a>
+    <a href="{{ url_for('manage_books') }}" class="active">Manage Books</a>
+    <a href="{{ url_for('manage_users') }}">Users</a>
+    <a href="{{ url_for('issue_book') }}">Issue Books</a>
+    <a href="{{ url_for('return_book') }}">Return Books</a>
+    <a href="{{ url_for('reports') }}">Reports</a>
+    <a href="{{ url_for('gate') }}">Gate Entry</a>
+    <a href="{{ url_for('logout') }}" style="color:#e74c3c;">Logout</a>
+  </div>
+  <div class="nav-user">{{ session.name }} 👤</div>
+</nav>
+
+<div class="container">
+  <div class="page-title">Manage Books</div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+      <div class="alert alert-{{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <!-- Add book form -->
+  <div class="form-card">
+    <h3 style="margin-bottom:18px;color:#1a1a2e;">➕ Add New Book</h3>
+    <form method="POST" action="{{ url_for('add_book') }}">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Accession Number</label>
+          <input type="text" name="accession" placeholder="e.g. ACC006" required>
+        </div>
+        <div class="form-group">
+          <label>Book Title</label>
+          <input type="text" name="title" placeholder="e.g. Engineering Mathematics" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Author</label>
+          <input type="text" name="author" placeholder="e.g. Ramana B V" required>
+        </div>
+        <div class="form-group">
+          <label>Publisher</label>
+          <input type="text" name="publisher" placeholder="e.g. TMH Publishing">
+        </div>
+      </div>
+      <div class="form-group" style="max-width:200px;">
+        <label>Year</label>
+        <input type="number" name="year" placeholder="e.g. 2020">
+      </div>
+      <button type="submit" class="btn btn-success">Add Book</button>
+    </form>
+  </div>
+
+  <!-- Books table -->
+  <div class="card">
+    <div class="card-header">📚 All Books (Total: {{ books|length }})</div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Accession</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Publisher</th>
+          <th>Year</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in books %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td><strong>{{ b.accession }}</strong></td>
+          <td>{{ b.title }}</td>
+          <td>{{ b.author }}</td>
+          <td>{{ b.publisher or '—' }}</td>
+          <td>{{ b.year or '—' }}</td>
+          <td>
+            {% if b.status == 'available' %}
+              <span class="badge badge-green">Available</span>
+            {% else %}
+              <span class="badge badge-orange">Issued</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{{ url_for('delete_book', book_id=b.id) }}"
+               class="btn btn-danger btn-sm"
+               onclick="return confirm('Delete this book?')">Delete</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

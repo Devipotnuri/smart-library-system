@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reports – Smart Library</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+  <div class="brand">📚 LMS Dashboard</div>
+  <div class="nav-links">
+    <a href="{{ url_for('admin_dashboard') }}">Home</a>
+    <a href="{{ url_for('manage_books') }}">Manage Books</a>
+    <a href="{{ url_for('manage_users') }}">Users</a>
+    <a href="{{ url_for('issue_book') }}">Issue Books</a>
+    <a href="{{ url_for('return_book') }}">Return Books</a>
+    <a href="{{ url_for('reports') }}" class="active">Reports</a>
+    <a href="{{ url_for('gate') }}">Gate Entry</a>
+    <a href="{{ url_for('logout') }}" style="color:#e74c3c;">Logout</a>
+  </div>
+  <div class="nav-user">{{ session.name }} 👤</div>
+</nav>
+
+<div class="container">
+  <div class="page-title">📊 Library Reports</div>
+
+  <div class="card">
+    <div class="card-header">All Issued / Returned Books Log</div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Accession</th>
+          <th>Book Title</th>
+          <th>User</th>
+          <th>Branch</th>
+          <th>Issue Date</th>
+          <th>Due Date</th>
+          <th>Return Date</th>
+          <th>Fine (₹)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in issued_list %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ r.accession }}</td>
+          <td>{{ r.title }}</td>
+          <td>{{ r.name }}<br><small style="color:#888;">{{ r.username }}</small></td>
+          <td>{{ r.branch }}</td>
+          <td>{{ r.issue_date }}</td>
+          <td>
+            {% if r.due_date < today and r.status == 'issued' %}
+              <span style="color:#c0392b;font-weight:600;">{{ r.due_date }} ⚠️</span>
+            {% else %}
+              {{ r.due_date }}
+            {% endif %}
+          </td>
+          <td>{{ r.return_date or '—' }}</td>
+          <td>
+            {% if r.fine and r.fine > 0 %}
+              <span style="color:#c0392b;font-weight:600;">₹{{ r.fine }}</span>
+            {% else %}
+              <span style="color:#27ae60;">None</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if r.status == 'issued' %}
+              <span class="badge badge-orange">Issued</span>
+            {% elif r.status == 'returned' %}
+              <span class="badge badge-green">Returned</span>
+            {% else %}
+              <span class="badge badge-blue">{{ r.status }}</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="10" style="text-align:center;color:#888;padding:30px;">No records found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>
